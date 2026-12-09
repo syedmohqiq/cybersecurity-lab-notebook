@@ -35,11 +35,13 @@ Scope is passive observation of traffic captured on the user's VM. No external s
 
 ## Methodology and evidence
 
-The ten screenshots have been collected and reviewed for this report. Their publication is pending; see the [evidence index](evidence/README.md) for filenames and captions.
+The ten screenshots have been collected and reviewed for this report. They are embedded alongside the analysis below; see the [evidence index](evidence/README.md) for filenames and captions.
 
 ### 1. Interface overview
 
 Reviewed the Packet List, Packet Details and Packet Bytes panes, the display filter bar and the capture status counters. Frame 17 shows TCP source port 443 and destination port 42952.
+
+![Figure 1: Unfiltered capture and packet inspection interface (SS1)](evidence/01-interface-overview.png)
 
 *Figure 1 — Unfiltered capture and packet inspection interface (SS1).*
 
@@ -47,11 +49,15 @@ Reviewed the Packet List, Packet Details and Packet Bytes panes, the display fil
 
 Examined frame 17: 1,494 bytes captured, Ethernet II encapsulation, IPv4 total length 1,480 bytes, 20-byte IP header, TTL 64 and a TCP ACK carrying 1,440 bytes of data. Source: `172.64.150.5`; destination: `10.0.2.3`. These fields demonstrate the distinction between link, network and transport-layer information.
 
+![Figure 2: Expanded frame, Ethernet and IPv4 details (SS2)](evidence/02-packet-dissection.png)
+
 *Figure 2 — Expanded frame, Ethernet and IPv4 details (SS2).*
 
 ### 3. Expert Information triage
 
 Reviewed Wireshark's diagnostic events, including 282 warning occurrences (273 TLS unknown-record warnings, six TCP resets and three missing DNS responses). The interface also reported retransmission-related notes and 32,924 occurrences of packets exceeding MSS. These are diagnostic signals rather than confirmed threats.
+
+![Figure 3: Expert Information grouped by event summary (SS3)](evidence/03-expert-information.png)
 
 *Figure 3 — Expert Information grouped by event summary (SS3).*
 
@@ -68,11 +74,15 @@ Used Find Packet with `tcp.flags.reset == 1` to locate frame 43643. Nearby packe
 
 The sequence establishes that reset packets occurred during connection termination. It does not establish the underlying cause or malicious intent.
 
+![Figure 4: Display-filter-based packet search and selected reset frame (SS4)](evidence/04-packet-navigation.png)
+
 *Figure 4 — Display-filter-based packet search and selected reset frame (SS4).*
 
 ### 5. TCP stream reconstruction
 
 Used Follow TCP Stream to isolate stream 12. The display filter `tcp.stream eq 12` matched nine packets. Wireshark displayed 87 bytes of reassembled conversation data in ASCII; the content was largely unreadable binary data, consistent with the TLS application data visible in the conversation. The exact negotiated encryption protocol was not verified.
+
+![Figure 5: Reconstructed conversation and stream-specific display filter (SS5)](evidence/05-tcp-stream-analysis.png)
 
 *Figure 5 — Reconstructed conversation and stream-specific display filter (SS5).*
 
@@ -80,13 +90,19 @@ Used Follow TCP Stream to isolate stream 12. The display filter `tcp.stream eq 1
 
 **DNS:** The `dns` filter matched 23 packets. Queries and responses involve `8.8.8.8`, UDP port 53, and A and AAAA records. DNS activity is useful for investigating name resolution and unexpected domain communication; it is not evidence of compromise by itself.
 
+![Figure 6: DNS queries and responses (SS6A)](evidence/06a-dns-filtering.png)
+
 *Figure 6 — DNS queries and responses (SS6A).*
 
 **TLS:** The `tls` filter matched 4,322 packets. Frame 38075 shows 9,898 bytes of reassembled TCP data and an SSLv2 record label. This is a dissector observation, not confirmation of negotiated SSLv2 or a vulnerability. A complete handshake would be required to validate protocol negotiation.
 
+![Figure 7: TLS dissector filter and reassembly information (SS6B)](evidence/06b-tls-filtering.png)
+
 *Figure 7 — TLS dissector filter and reassembly information (SS6B).*
 
 **TCP resets:** Filtering `tcp.flags.reset == 1` returned six packets, matching the Expert Information warning count. Four resets were outbound and two inbound, across two endpoint/port pairs (`151.101.193.91:443` and `151.101.1.91:443`). All six list zero TCP payload bytes.
+
+![Figure 8: All six reset packets and expanded TCP flags (SS6C)](evidence/06c-tcp-reset-filtering.png)
 
 *Figure 8 — All six reset packets and expanded TCP flags (SS6C).*
 
@@ -94,9 +110,13 @@ Used Follow TCP Stream to isolate stream 12. The display filter `tcp.stream eq 1
 
 The filter `ip.addr == 10.0.2.3` matched all 49,452 packets, establishing that the captured packets matched the VM's IPv4 address. This does not imply visibility into all traffic on the physical network.
 
+![Figure 9: Host-specific filtering (SS7A)](evidence/07a-ip-address-filtering.png)
+
 *Figure 9 — Host-specific filtering (SS7A).*
 
 Combining the host expression with `tcp.port == 443` returned 47,551 packets (96.2% of the capture). The selected frame, 8312, is an inbound RST/ACK with zero TCP payload. Port 443 is commonly used for HTTPS, but the port is not proof of the application protocol.
+
+![Figure 10: Combined IP/port filtering with TCP header details (SS7B)](evidence/07b-ip-port-filtering.png)
 
 *Figure 10 — Combined IP/port filtering with TCP header details (SS7B).*
 
@@ -125,4 +145,4 @@ The next step would be to capture a controlled transaction from its first packet
 
 ## Evidence limitations and publication note
 
-This write-up is based on ten screenshots, not independent analysis of the raw PCAP. The screenshots contain private VM addressing, remote public IP addresses, virtual adapter identifiers, timestamps and DNS service names. No obvious plaintext credentials were identified in the visible screenshots. Review DNS names and other browsing metadata before public release. Screenshot files are not yet included in this repository. No protected training flags or answers are included.
+This write-up is based on ten screenshots, not independent analysis of the raw PCAP. The screenshots contain private VM addressing, remote public IP addresses, virtual adapter identifiers, timestamps and DNS service names. No obvious plaintext credentials were identified in the visible screenshots. The screenshots are published as supplied by the author; they contain visible DNS and remote endpoint metadata. No protected training flags or answers are included.
