@@ -11,6 +11,7 @@ Portfolio: [mohqiq.vercel.app](https://mohqiq.vercel.app)
 | ID | Investigation | Skills | Status |
 | --- | --- | --- | --- |
 | LAB-001 | [Network traffic analysis with Wireshark](network-security/LAB-001-wireshark/README.md) | Packet dissection, filtering, TCP stream analysis, anomaly triage | Complete — report and 10 screenshots |
+| LAB-002 | [Network traffic analysis using tcpdump](network-security/LAB-002-tcpdump/README.md) | PCAP capture, BPF filtering, TCP flags, DNS/TLS byte analysis, SHA-256 integrity | Report published; 18 screenshots pending upload |
 
 ## Scope
 
