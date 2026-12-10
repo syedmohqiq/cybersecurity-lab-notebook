@@ -12,7 +12,7 @@ Portfolio: [mohqiq.vercel.app](https://mohqiq.vercel.app)
 | --- | --- | --- | --- |
 | LAB-001 | [Network traffic analysis with Wireshark](network-security/LAB-001-wireshark/README.md) | Packet dissection, filtering, TCP stream analysis, anomaly triage | Complete — report and 10 screenshots |
 | LAB-002 | [Network traffic analysis using tcpdump](network-security/LAB-002-tcpdump/README.md) | PCAP capture, BPF filtering, TCP flags, DNS/TLS byte analysis, SHA-256 integrity | Complete — report and 18 screenshots |
-| LAB-003 | [Dark Matter — RSA cryptanalysis & ransomware recovery](cryptography/LAB-003-dark-matter/README.md) | RSA factorization, Bash/Python, cryptographic analysis, incident recovery | Complete — decryption confirmed |
+| LAB-003 | [Dark Matter — RSA cryptanalysis & ransomware recovery](cryptography/LAB-003-dark-matter/README.md) | RSA factorization, Bash/Python, cryptographic analysis, incident recovery | Complete — decryption confirmed; 3 evidence screenshots |
 
 ## Scope
 
