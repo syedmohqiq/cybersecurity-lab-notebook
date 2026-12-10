@@ -48,12 +48,29 @@ See [generic RSA calculation example](scripts/rsa_key_recovery.py) for a toy-num
 
 | ID | Screenshot | Observation |
 | --- | --- | --- |
-| E01 | Artifact discovery | Terminal lists the temporary artifacts and public key. |
-| E02 | FactorDB | Fully factored status and two prime factors. |
-| E03 | RSA recovery | Terminal records n, φ(n), d, ciphertext conversion and candidate AES key. |
-| E04 | Recovery confirmation | Lab application reports successful file decryption. |
+| E01 / E03 | [Artifact discovery and RSA recovery](evidence/03-rsa-private-key-recovery.png) | Terminal records artifact discovery, RSA calculations and candidate AES key recovery. |
+| E02 | [FactorDB](evidence/02-factordb-prime-factorization.png) | Fully factored status and two factor entries. |
+| E04 | [Recovery confirmation](evidence/04-ransomware-decryption-success.png) | Lab application reports successful file decryption. |
 
-The evidence register is based on screenshots supplied by the analyst. The three redacted publication copies combine E01 and E03 in a single terminal screenshot; see the [evidence directory](evidence/) for filenames and upload status. Exact challenge secrets and final flag are excluded from the public report. File-by-file hash comparison, final flag submission and malware source-code review are not documented by the supplied evidence.
+### E02 — RSA modulus factorization
+
+![FactorDB fully factored result with challenge-specific values redacted](evidence/02-factordb-prime-factorization.png)
+
+*FactorDB returned FF (fully factored). The modulus, factors and database identifier are redacted.*
+
+### E01 / E03 — Artifact discovery and private exponent reconstruction
+
+![Terminal commands showing temporary artifact discovery and RSA calculations](evidence/03-rsa-private-key-recovery.png)
+
+*Bash and Python commands show the reconstruction workflow. Challenge-specific inputs and outputs are redacted.*
+
+### E04 — Successful ransomware recovery
+
+![Ransomware lab success dialog stating files decrypted successfully](evidence/04-ransomware-decryption-success.png)
+
+*The application reported successful file decryption after submission of the recovered private exponent.*
+
+The three redacted publication copies combine E01 and E03 in one terminal screenshot. Exact challenge secrets and final flag are excluded from the public report. File-by-file hash comparison, final flag submission and malware source-code review are not documented by the supplied evidence.
 
 ## Incident-response relevance
 
