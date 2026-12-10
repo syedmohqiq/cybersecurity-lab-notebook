@@ -40,17 +40,21 @@ Scope is the user's own VM and its traffic. No external hosts were scanned or ex
 
 ## Methodology and evidence
 
-See the [evidence index](evidence/README.md) for the 18 screenshot filenames. Image files are pending upload.
+See the [evidence index](evidence/README.md) for the 18 screenshot filenames. All 18 screenshots are embedded alongside the analysis below.
 
 ### 1. Environment verification
 
 Ran `tcpdump --version`, `sudo tcpdump -D`, `ip -br a` and created the dedicated lab directory. The output listed eight capture interfaces and confirmed eth0 was available.
+
+![Figure 1: SS1 — Tool versions, interfaces and lab workspace](evidence/01-environment-verification.png)
 
 *Figure 1 — SS1 — Tool versions, interfaces and lab workspace.*
 
 ### 2. Basic live capture
 
 Ran `sudo tcpdump -i eth0 -c 20 -nn` while generating ten pings to 8.8.8.8. The live capture stopped at 20 packets: nine ICMP requests, nine replies and two ARP packets. The ping process independently reported ten successful replies, zero loss and average RTT 47.773 ms. The packet limit, not demonstrated packet loss, explains the missing tenth pair from the capture. Zero kernel drops were reported.
+
+![Figure 2: SS2 — Live capture and ping results](evidence/02-basic-packet-capture.png)
 
 *Figure 2 — SS2 — Live capture and ping results.*
 
@@ -60,15 +64,23 @@ Used `sudo tcpdump -i eth0 -nn -w lab002.pcap` while generating five pings, a DN
 
 The file command identified a little-endian PCAP version 2.4 with microsecond timestamps and Ethernet link type. ls -lh reported approximately 13 KB.
 
+![Figure 3: SS3 — Saving the capture and checking the file type](evidence/03-saving-pcap-file.png)
+
 *Figure 3 — SS3 — Saving the capture and checking the file type.*
 
 ### 4. Offline analysis and numeric output
 
 Compared `tcpdump -r lab002.pcap` with `tcpdump -nn -r lab002.pcap`. Name resolution displayed dns.google, domain and https; numeric output displayed 8.8.8.8, port 53 and port 443 instead. Limiting the offline read to ten packets displayed the first five ICMP request/reply pairs.
 
+![Figure 4: SS4A — Offline decoding with name resolution](evidence/04a-reading-pcap.png)
+
 *Figure 4 — SS4A — Offline decoding with name resolution.*
 
+![Figure 5: SS4B — Numeric endpoints and TCP handshake](evidence/04b-numeric-output.png)
+
 *Figure 5 — SS4B — Numeric endpoints and TCP handshake.*
+
+![Figure 6: SS4C — First ten packets](evidence/04c-limited-packet-output.png)
 
 *Figure 6 — SS4C — First ten packets.*
 
@@ -84,6 +96,8 @@ The numeric output also reveals the TCP three-way handshake between 10.0.2.3:562
 
 Compared default, -v, -vv and -vvv on the same first ICMP request. The verbose output added ToS 0x0, TTL 64, IPv4 ID 39159, fragment offset 0, DF flag and protocol ICMP (1). Higher verbosity levels did not visibly add detail for this packet. SS10 further confirms the IPv4 length was 84 bytes and ICMP message length 64 bytes.
 
+![Figure 7: SS5 — Comparing four verbosity levels](evidence/05-packet-verbosity.png)
+
 *Figure 7 — SS5 — Comparing four verbosity levels.*
 
 ### 6. Host, port, protocol and directional filtering
@@ -98,7 +112,11 @@ Compared default, -v, -vv and -vvv on the same first ICMP request. The verbose o
 
 Four DNS queries and four replies were visible for example.com, including A and AAAA records. Two returned IPv4 addresses were 172.66.147.243 and 104.20.23.154. The directional filters show five ICMP requests and four DNS queries outbound and the corresponding responses inbound. The counts were determined from the displayed output, and filters overlap.
 
+![Figure 8: SS6A — Host, port and protocol filters](evidence/06a-host-port-protocol-filtering.png)
+
 *Figure 8 — SS6A — Host, port and protocol filters.*
+
+![Figure 9: SS6B — Source and destination filters](evidence/06b-directional-host-filtering.png)
 
 *Figure 9 — SS6B — Source and destination filters.*
 
@@ -111,6 +129,8 @@ Four DNS queries and four replies were visible for example.com, including A and 
 | host 8.8.8.8 and not icmp | 8 |
 
 The results match the expected intersection, union and exclusion for this capture. Quoting the complete expression prevents the shell from interpreting its syntax.
+
+![Figure 10: SS7 — Boolean filter results](evidence/07-logical-operators.png)
 
 *Figure 10 — SS7 — Boolean filter results.*
 
@@ -128,11 +148,15 @@ Byte offset 13 in the TCP header contains the eight conventional flag bits. Equa
 
 For SYN-ACK, decimal 18 (binary 00010010) AND decimal 2 (00000010) returns 2. Both connection endpoints later sent FIN-ACK at 01:15:58.514323 and 01:15:58.673024. The offline capture also shows intervening traffic and acknowledgements. The byte-index expressions are demonstrated on IPv4 TCP packets and should not be assumed to handle every IPv6 or encapsulated case.
 
+![Figure 11: SS8 — TCP header byte and flag masks](evidence/08-advanced-binary-filtering.png)
+
 *Figure 11 — SS8 — TCP header byte and flag masks.*
 
 ### 9. Quick packet summaries
 
 Compared standard output with -q. ICMP summaries were visually unchanged. For the first three TCP packets, quick mode retained timestamps and numeric endpoints but omitted flags, sequence and acknowledgement numbers, window sizes and TCP options. The displayed tcp 0 denotes zero payload bytes, not a zero-length frame.
+
+![Figure 12: SS9 — Standard versus quick output](evidence/09-brief-packet-information.png)
 
 *Figure 12 — SS9 — Standard versus quick output.*
 
@@ -141,6 +165,8 @@ Compared standard output with -q. ICMP summaries were visually unchanged. For th
 Used -e and -e -v to inspect Ethernet and IPv4 information. The VM MAC was 08:00:27:c3:fb:76 and the observed virtual peer MAC was 52:54:00:12:35:00. The ARP request asked for 10.0.2.1; its reply associated that address with the virtual peer MAC. The request used a unicast destination MAC. No obvious spoofing indicators are established by this exchange.
 
 The captured ICMP Ethernet frame was 98 bytes: Ethernet header 14 + IPv4 header 20 + ICMP header 8 + ICMP payload 56. EtherTypes 0x0800 and 0x0806 correspond to IPv4 and ARP respectively. This captured length excludes the Ethernet FCS.
+
+![Figure 13: SS10 — Ethernet headers and ARP](evidence/10-link-level-header-analysis.png)
 
 *Figure 13 — SS10 — Ethernet headers and ARP.*
 
@@ -159,15 +185,23 @@ Compared -A, -x and -xx against the first UDP port 53 packet. The decoded DNS qu
 | a95d | DNS transaction ID 43357 |
 | 07 65 78 61 6d 70 6c 65 03 63 6f 6d 00 | Length-prefixed DNS name example.com |
 
+![Figure 14: SS11 — ASCII and hex representations](evidence/11-ascii-hexadecimal-analysis.png)
+
 *Figure 14 — SS11 — ASCII and hex representations.*
 
 ### 12. Combined hexadecimal and ASCII inspection
 
 Used -X and -XX against the same DNS query; -XX includes the additional Ethernet header. Then selected the first TCP port 443 packet with PSH set using `tcp port 443 and tcp[13] & 8 != 0`. The output shows a client-to-server PSH/ACK with 1,695 bytes of TCP payload. Visible bytes are consistent with a TLS Client Hello, including the server name example.com and offered ALPN protocols h2 and http/1.1. The actual negotiated TLS version is not verified, and visible handshake metadata is not decrypted HTTP content. Technologies such as ECH can reduce visibility of Client Hello metadata.
 
+![Figure 15: SS12A — Combined DNS hex and ASCII](evidence/12a-combined-dns-analysis.png)
+
 *Figure 15 — SS12A — Combined DNS hex and ASCII.*
 
+![Figure 16: SS12B — TLS Client Hello metadata](evidence/12b-tls-handshake-inspection.png)
+
 *Figure 16 — SS12B — TLS Client Hello metadata.*
+
+![Figure 17: SS12C — Remaining TCP data dump](evidence/12c-tls-hexadecimal-continuation.png)
 
 *Figure 17 — SS12C — Remaining TCP data dump.*
 
@@ -182,6 +216,8 @@ Recorded digest:
 ```
 
 This establishes an integrity baseline at the time of hashing and verification, not proof of earlier evidence integrity or a complete chain of custody. The PCAP was not provided for independent verification of this digest.
+
+![Figure 18: SS13 — SHA-256 baseline and verification](evidence/13-sha256-evidence-integrity.png)
 
 *Figure 18 — SS13 — SHA-256 baseline and verification.*
 
