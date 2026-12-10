@@ -53,7 +53,7 @@ See [generic RSA calculation example](scripts/rsa_key_recovery.py) for a toy-num
 | E03 | RSA recovery | Terminal records n, φ(n), d, ciphertext conversion and candidate AES key. |
 | E04 | Recovery confirmation | Lab application reports successful file decryption. |
 
-The evidence register is based on four screenshots supplied by the analyst. Exact challenge secrets and final flag are excluded from the public report. File-by-file hash comparison, final flag submission and malware source-code review are not documented by the supplied evidence.
+The evidence register is based on screenshots supplied by the analyst. The three redacted publication copies combine E01 and E03 in a single terminal screenshot; see the [evidence directory](evidence/) for filenames and upload status. Exact challenge secrets and final flag are excluded from the public report. File-by-file hash comparison, final flag submission and malware source-code review are not documented by the supplied evidence.
 
 ## Incident-response relevance
 
