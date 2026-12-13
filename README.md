@@ -4,7 +4,7 @@ Hands-on cybersecurity labs, network investigations, threat analysis and SOC ana
 
 Practical cybersecurity training and home-lab documentation by **Syed Mohqiq Hussain**, focused on developing security operations and network investigation skills.
 
-Portfolio: [mohqiq.vercel.app](https://mohqiq.vercel.app)
+Portfolio: [mohqiq.vercel.app](https://mohqiq.vercel.app) · TryHackMe: [syedmohqiq](https://tryhackme.com/p/syedmohqiq)
 
 ## Lab index
 
