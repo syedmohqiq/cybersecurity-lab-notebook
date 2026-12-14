@@ -30,7 +30,19 @@ With AI-assisted implementation, I configured Vercel response headers, added a P
 | CI verification | [GitHub Actions run 49228786552](https://github.com/syedmohqiq/Cybersecurity-Portfolio/actions/runs/49228786552) | validate-csp job and validation step succeeded |
 | Retest | E02 — screenshot, 14 Dec 2026 06:44:16 UTC | A+; all six headers detected |
 
-The two scan timestamps are 9 minutes 41 seconds apart. This measures elapsed time between scans, not the duration of each engineering task. The report's evidence register describes both supplied screenshots; original image attachment status is recorded in [evidence/README.md](evidence/README.md).
+The two scan timestamps are 9 minutes 41 seconds apart. This measures elapsed time between scans, not the duration of each engineering task. The original screenshots are embedded below; see the [evidence register](evidence/README.md) for filenames and recorded SHA-256 digests.
+
+### E01 — Baseline scan (D)
+
+![SecurityHeaders baseline scan showing grade D and five missing headers](evidence/01-before-securityheaders-d.png)
+
+*Figure 1 — 14 December 2026, 06:34:35 UTC. Only HSTS detected.*
+
+### E02 — Post-remediation scan (A+)
+
+![SecurityHeaders retest showing grade A+ and all six headers](evidence/02-after-securityheaders-a-plus.png)
+
+*Figure 2 — 14 December 2026, 06:44:16 UTC. All six evaluated headers detected.*
 
 ## Findings and remediation
 
