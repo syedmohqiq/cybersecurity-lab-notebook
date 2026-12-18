@@ -6,6 +6,10 @@ Practical cybersecurity training and home-lab documentation by **Syed Mohqiq Hus
 
 Portfolio: [mohqiq.vercel.app](https://mohqiq.vercel.app) · TryHackMe: [syedmohqiq](https://tryhackme.com/p/syedmohqiq)
 
+<p align="center">
+  <a href="https://tryhackme.com/p/syedmohqiq"><img src="https://cdn-images.tryhackme.com/public-profile/syedmohqiq/badge-dark-860230dbfba9.png" alt="syedmohqiq’s TryHackMe badge" width="400"></a>
+</p>
+
 ## Lab index
 
 | ID | Investigation | Skills | Status |
